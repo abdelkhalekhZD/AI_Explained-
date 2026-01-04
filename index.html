@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دليل صناعة المحتوى بالذكاء الاصطناعي - الدليل الشامل 2025</title>
+
+  <!-- jsPDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- html2canvas -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: #0a0a0a;
+      color: #e8e8e8;
+      line-height: 1.8;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #0f0f0f;
+      box-shadow: 0 0 60px rgba(218,165,32,0.2);
+    }
+
+    .cover {
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+      position: relative;
+      padding: 100px 50px;
+      text-align: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-bottom: 3px solid #DAA520;
+    }
+
+    .cover::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(218,165,32,0.1) 0%, transparent 70%);
+      animation: pulse 6s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.8; }
+    }
+
+    .badge {
+      position: relative;
+      display: inline-block;
+      background: linear-gradient(135deg, #DAA520, #FFD700);
+      color: #0a0a0a;
+      padding: 8px 25px;
+      border-radius: 30px;
+      font-size: 0.85em;
+      font-weight: 700;
+      margin-bottom: 30px;
+      letter-spacing: 1px;
+    }
+
+    .cover h1 {
+      font-size: 3.5em;
+      margin-bottom: 20px;
+      font-weight: 900;
+      color: #FFD700;
+      line-height: 1.3;
+      text-shadow: 0 0 30px rgba(255,215,0,0.3);
+    }
+
+    .cover h2 {
+      font-size: 1.8em;
+      margin-bottom: 30px;
+      font-weight: 500;
+      color: #c4c4c4;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item { text-align: center; }
+    .stat-number { font-size: 2.5em; color: #FFD700; font-weight: 900; }
+    .stat-label { font-size: 0.9em; color: #999; margin-top: 5px; }
+    .edition { font-size: 1.1em; color: #DAA520; font-weight: 600; margin-top: 30px; padding: 12px 35px; border: 2px solid #DAA520; border-radius: 8px; display: inline-block; }
+    .tagline { font-size: 1em; color: #999; margin-top: 20px; font-style: italic; }
+    .content { padding: 60px 50px; background: #0f0f0f; color: #d4d4d4; }
+    .section { margin-bottom: 50px; padding: 40px; background: #1a1a1a; border-radius: 12px; border-right: 4px solid #DAA520; }
+    .section h2 { color: #FFD700; font-size: 2em; margin-bottom: 20px; font-weight: 700; }
+    .section h3 { color: #FFA500; font-size: 1.4em; margin: 25px 0 15px 0; font-weight: 600; }
+    .section h4 { color: #DAA520; font-size: 1.2em; margin: 20px 0 12px 0; font-weight: 600; }
+    .section p { margin-bottom: 15px; line-height: 1.9; }
+    .section ul, .section ol { margin: 20px 0; padding-right: 25px; }
+    .section li { margin-bottom: 12px; line-height: 1.8; }
+    .highlight-box { background: linear-gradient(135deg, #1a1a1a 0%, #252525 100%); padding: 25px; border-radius: 8px; margin: 25px 0; border-right: 3px solid #FFA500; }
+    .highlight-box strong { color: #FFD700; }
+    .tool-card { background: #252525; padding: 20px; border-radius: 8px; margin: 15px 0; border-right: 3px solid #DAA520; }
+    .tool-card h4 { color: #FFD700; margin-bottom: 10px; }
+    .btn { display: block; background: linear-gradient(135deg, #DAA520, #FFD700); color: #0a0a0a; padding: 18px 40px; border-radius: 8px; margin: 40px auto; border: none; cursor: pointer; font-weight: 900; font-size: 1.1em; max-width: 350px; transition: all 0.3s ease; box-shadow: 0 10px 30px rgba(218,165,32,0.3); font-family: 'Tajawal', sans-serif; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 15px 40px rgba(218,165,32,0.5); }
+    .divider { height: 2px; background: linear-gradient(to left, transparent, #DAA520, transparent); margin: 50px 0; }
+    .chapter-number { display: inline-block; background: #DAA520; color: #0a0a0a; padding: 5px 15px; border-radius: 20px; font-size: 0.8em; font-weight: 700; margin-bottom: 15px; }
+    .prompt-structure { background: #1a1a1a; padding: 15px; border-radius: 6px; margin: 10px 0; border-right: 2px solid #FFA500; line-height: 1.9; }
+    .example-box { background: #0a0a0a; padding: 20px; border-radius: 8px; margin: 20px 0; border: 1px solid #333; font-family: 'Courier New', monospace; font-size: 0.95em; line-height: 1.7; white-space: pre-wrap; }
+    .final-section { background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%); padding: 60px 40px; text-align: center; border-top: 3px solid #DAA520; margin-top: 60px; }
+    .final-section h2 { color: #FFD700; font-size: 2.5em; margin-bottom: 30px; text-shadow: 0 0 20px rgba(255,215,0,0.3); }
+    .final-section p { font-size: 1.2em; line-height: 1.8; max-width: 700px; margin: 0 auto 20px auto; }
+    @media (max-width: 768px) {
+      .cover { padding: 60px 25px; }
+      .cover h1 { font-size: 2.2em; }
+      .cover h2 { font-size: 1.3em; }
+      .content { padding: 40px 25px; }
+      .section { padding: 25px; }
+      .stats { gap: 20px; }
+      .stat-number { font-size: 2em; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <!-- الغلاف -->
+    <div class="cover">
+      <div class="badge">الجزء الأول - 2025</div>
+      <h1>صناعة المحتوى الاحترافي<br>بالذكاء الاصطناعي</h1>
+      <h2>من الصفر إلى الاحتراف الكامل</h2>
+      
+      <div class="stats">
+        <div class="stat-item">
+          <div class="stat-number">150+</div>
+          <div class="stat-label">صفحة محتوى</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">50+</div>
+          <div class="stat-label">أداة متقدمة</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">200+</div>
+          <div class="stat-label">prompt جاهز</div>
+        </div>
+      </div>
+
+      <div class="edition">إصدار 2025 المحدّث</div>
+      <p class="tagline">نظام عمل متكامل لصناعة محتوى احترافي بسرعة وجودة عالية</p>
+    </div>
+
+    <div class="content">
+      
+      <button class="btn" onclick="downloadPDF()">📥 تحميل الدليل الكامل PDF</button>
+
+      <!-- الفصول والمقدمة -->
+      <!-- المقدمة -->
+      <div class="section">
+        <span class="chapter-number">المقدمة</span>
+        <h2>🎯 لماذا صناعة المحتوى بالذكاء الاصطناعي مختلفة تماماً؟</h2>
+        <p>في عام 2025، لم يعد السؤال "هل يجب أن أستخدم الذكاء الاصطناعي في صناعة المحتوى؟" - السؤال الحقيقي هو "كيف أستخدمه بطريقة احترافية تميزني عن 90% من المنافسين؟"</p>
+        <p>المشكلة الكبرى التي يواجهها معظم صناع المحتوى اليوم ليست نقص الأدوات، بل <strong>سوء استخدامها</strong>. الجميع يستخدم نفس الأدوات المعروفة بنفس الطريقة السطحية، مما ينتج محتوى متشابهاً وبلا روح.</p>
+
+        <div class="highlight-box">
+          <strong>الحقيقة المرّة:</strong> 85% من المحتوى المُنتج بالذكاء الاصطناعي اليوم غير قابل للاستخدام المباشر، ويحتاج لإعادة كتابة شبه كاملة. معظم الناس لا يعرفون كيفية بناء prompts احترافية ولا يعرفون الأدوات المتخصصة الحقيقية.
+        </div>
+
+        <h3>ما الذي يجعل هذا الدليل مختلفاً؟</h3>
+        <p>هذا ليس كتاباً نظرياً يشرح لك "ما هو الذكاء الاصطناعي" - هذا دليل عملي يأخذك من:</p>
+        <ul>
+          <li><strong>مستخدم عادي</strong> يكتب prompts بسيطة ويحصل على نتائج متواضعة</li>
+          <li>إلى <strong>محترف</strong> يبني أنظمة عمل كاملة، ويستخدم أدوات متقدمة، وينتج محتوى بجودة عالية في ربع الوقت</li>
+        </ul>
+
+        <h3>ستتعلم في هذا الدليل:</h3>
+        <div class="prompt-structure">
+✓ بناء prompts متقدمة باستخدام Chain-of-Thought وTree-of-Thoughts<br>
+✓ أكثر من 50 أداة ذكاء اصطناعي متخصصة (90% منها لا يعرفها أحد)<br>
+✓ استراتيجيات احترافية للبحث والتخطيط وإنتاج المحتوى<br>
+✓ أنظمة عمل متكاملة قابلة للتطبيق من اليوم الأول<br>
+✓ كيف تحوّل AI من "أداة مساعدة" إلى "نظام إنتاج كامل"<br>
+✓ استراتيجيات تحقيق الدخل من المحتوى المُنتج بـ AI
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- الفصل 1 -->
+      <div class="section">
+        <span class="chapter-number">الفصل 1</span>
+        <h2>🧠 فهم عميق لأنظمة الذكاء الاصطناعي</h2>
+        <h3>أنواع نماذج اللغة وكيف تختار المناسب</h3>
+        <p>ليست كل أدوات الذكاء الاصطناعي متساوية. فهم الفروقات الجوهرية بينها يوفر عليك ساعات من الإحباط ويضاعف جودة نتائجك.</p>
+
+        <h4>النماذج الرئيسية في السوق (2025)</h4>
+        <div class="tool-card">
+          <h4>Claude 3.5 Sonnet (Anthropic)</h4>
+          <p><strong>الأفضل في:</strong> الكتابة الطويلة، التحليل المعقد، المحتوى الإبداعي</p>
+          <p><strong>متى تستخدمه:</strong> مقالات طويلة، محتوى تقني متعمق، تحليل بيانات، سيناريوهات</p>
+          <p><strong>نافذة السياق:</strong> 200,000 token (حوالي 150,000 كلمة)</p>
+        </div>
+
+        <div class="tool-card">
+          <h4>GPT-4 Turbo & GPT-4o (OpenAI)</h4>
+          <p><strong>الأفضل في:</strong> المحتوى العام، الترجمة، البرمجة، التلخيص</p>
+          <p><strong>متى تستخدمه:</strong> محتوى سريع، مقالات قصيرة ومتوسطة، ترجمة</p>
+          <p><strong>نافذة السياق:</strong> 128,000 token</p>
+        </div>
+
+        <div class="tool-card">
+          <h4>Gemini 1.5 Pro (Google)</h4>
+          <p><strong>الأفضل في:</strong> البحث والتحقق، تحليل وثائق ضخمة، محتوى يحتاج بيانات حديثة</p>
+          <p><strong>متى تستخدمه:</strong> أبحاث مكثفة، تحليل ملفات PDF طويلة، محتوى يتطلب معلومات محدثة</p>
+          <p><strong>نافذة السياق:</strong> مليون token! (الأكبر في السوق)</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- الفصل 2 -->
+      <div class="section">
+        <span class="chapter-number">الفصل 2</span>
+        <h2>⚡ هندسة Prompts الاحترافية</h2>
+        <h3>البنية الأساسية لـ Prompt احترافي</h3>
+        <div class="prompt-structure">
+<strong>1. الدور (Role):</strong> من يكون النموذج؟<br>
+<strong>2. السياق (Context):</strong> ما هي الخلفية؟<br>
+<strong>3. المهمة (Task):</strong> ما المطلوب بالضبط؟<br>
+<strong>4. القيود (Constraints):</strong> ما الممنوع؟<br>
+<strong>5. الأمثلة (Examples):</strong> نماذج للتوضيح<br>
+<strong>6. التنسيق (Format):</strong> كيف يكون الإخراج؟<br>
+<strong>7. التقييم (Evaluation):</strong> كيف تقيّم الجودة؟
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- الفصل 3 -->
+      <div class="section">
+        <span class="chapter-number">الفصل 3</span>
+        <h2>🛠️ أفضل أدوات الذكاء الاصطناعي لصناعة المحتوى</h2>
+        <ul>
+          <li><strong>كتابة المحتوى الطويل:</strong> Claude 3.5, Jasper AI</li>
+          <li><strong>التلخيص السريع:</strong> GPT-4o, SummarizeBot</li>
+          <li><strong>تصميم الصور:</strong> Midjourney, DALL-E 3, Canva AI</li>
+          <li><strong>تحليل البيانات:</strong> Tableau AI, Perplexity AI</li>
+          <li><strong>تحسين SEO:</strong> SurferSEO, Frase, Semrush AI</li>
+        </ul>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- الفصل 4 -->
+      <div class="section">
+        <span class="chapter-number">الفصل 4</span>
+        <h2>🚀 استراتيجيات النشر والتحقيق الدخل</h2>
+        <ul>
+          <li>نشر محتوى متكامل على مدونات ومواقع متخصصة</li>
+          <li>استخدام الفيديوهات القصيرة لتعزيز الوصول</li>
+          <li>بيع تقارير وأدلة متخصصة جاهزة</li>
+          <li>الاشتراكات المدفوعة للنشرات البريدية</li>
+          <li>التسويق بالعمولة لأدوات AI التي تستخدمها</li>
+        </ul>
+      </div>
+
+      <!-- الخاتمة -->
+      <div class="divider"></div>
+      <div class="section final-section">
+        <h2>🎉 تهانينا! لقد أكملت الجزء الأول من الدليل</h2>
+        <p>الآن أنت مجهز بالمعرفة والأدوات والنظام العملي لإنتاج محتوى احترافي بالذكاء الاصطناعي.</p>
+        <p>تابعنا في الجزء الثاني <strong>2026</strong>، حيث سنغطي استراتيجيات متقدمة أكثر، أدوات جديدة، وحيل احترافية لجعل
